@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李一舟：我研究透了，说给你听</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1108;
+    --paper: #faf6ef;
+    --red: #c0392b;
+    --gold: #b8860b;
+    --mid: #5a4a3a;
+    --light: #8a7a6a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans SC', sans-serif;
+    line-height: 1.9;
+    font-size: 17px;
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  h1 span {
+    color: var(--red);
+    display: inline;
+    background: linear-gradient(180deg, transparent 60%, rgba(192,57,43,0.18) 60%);
+  }
+
+  .meta {
+    font-size: 13px;
+    color: var(--light);
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.3s;
+  }
+
+  .hook {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 36px;
+    padding: 28px 32px;
+    border-left: 4px solid var(--red);
+    background: rgba(192,57,43,0.04);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+
+  .section {
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .section:nth-child(1) { animation-delay: 0.5s; }
+  .section:nth-child(2) { animation-delay: 0.6s; }
+  .section:nth-child(3) { animation-delay: 0.7s; }
+  .section:nth-child(4) { animation-delay: 0.8s; }
+  .section:nth-child(5) { animation-delay: 0.9s; }
+  .section:nth-child(6) { animation-delay: 1.0s; }
+  .section:nth-child(7) { animation-delay: 1.1s; }
+
+  h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+  }
+
+  h2::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 22px;
+    background: var(--red);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  p {
+    margin-bottom: 18px;
+    color: var(--mid);
+    font-size: 16.5px;
+  }
+
+  .punchline {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 8px 0;
+  }
+
+  .callout {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 24px 28px;
+    margin: 28px 0;
+    border-radius: 2px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .callout strong {
+    color: #f5c842;
+  }
+
+  .number-block {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+
+  .num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 36px;
+  }
+
+  .num-content {
+    flex: 1;
+    padding-top: 6px;
+  }
+
+  .num-content strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    margin: 40px 0;
+  }
+
+  .ending {
+    background: linear-gradient(135deg, #1a1108 0%, #3d2b1a 100%);
+    color: var(--paper);
+    padding: 36px 32px;
+    margin-top: 48px;
+    border-radius: 2px;
+    font-family: 'Noto Serif SC', serif;
+  }
+
+  .ending p {
+    color: rgba(250,246,239,0.85);
+    font-size: 17px;
+  }
+
+  .ending .final-line {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f5c842;
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 40px 18px 80px; }
+    .hook { padding: 20px 20px; font-size: 17px; }
+    .callout { padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="container">
+
+  <div class="eyebrow">深度拆解 · X爆文</div>
+
+  <h1>李一舟这个人，<span>我研究透了</span>，说给你听</h1>
+
+  <div class="meta">2025 · 社交媒体爆文 · 约2000字</div>
+
+  <div class="hook">
+    以前：李一舟？什么低端玩意儿，嗤之以鼻。<br>
+    现在：逐帧学习，疯狂抄作业。<br>
+    别跟我谈逼格，能落地、能搞钱、能打爆流量的，就是顶级高手。<br>
+    脸？不要了。<br>
+    赚钱，才是成年人最大的体面。
+  </div>
+
+  <div class="section">
+    <h2>先说他是谁</h2>
+    <p>李一舟，清华大学博士，全网千万粉丝商业博主。</p>
+    <p>你可能觉得：清华博士下场卖课，有点掉价。</p>
+    <p class="punchline">但我想问你：他掉价了，还是你穷了？</p>
+    <p>2022年底ChatGPT横空出世，整个互联网突然集体焦虑。所有人都在问：AI来了，我怎么办？我会被替代吗？我该学什么？</p>
+    <p>这个时候，李一舟出来了。他说：别怕，我教你。</p>
+    <p>他推出了一门AI付费课，定价199元。</p>
+    <p>结果呢？<strong style="color:var(--red)">三个月卖了18万份，净收入超3600万。</strong></p>
+    <p>你说他成功靠的是什么？</p>
+    <p>不是清华学历，不是技术深度，不是AI认知。</p>
+    <p class="punchline">是他精准踩中了全民焦虑的节点。</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h2>他的逻辑是什么</h2>
+    <p>我认真研究了李一舟的内容体系，发现他走的是一套极其精密的"普通人财富焦虑收割机"。</p>
+    <p>听起来很难听，但这句话没有贬义，我是在夸他。</p>
+    <p>整套逻辑分三层：</p>
+
+    <div class="number-block">
+      <div class="num">①</div>
+      <div class="num-content">
+        <strong>制造共同敌人：技术鸿沟</strong>
+        <p>他反复在说：AI时代来了，不会用AI的人会被淘汰。这不是吓你，这是事实。但他说这话的方式，是在帮你"看见恐惧"，而不是解决恐惧。恐惧本身，就是产品入口。</p>
+      </div>
+    </div>
+
+    <div class="number-block">
+      <div class="num">②</div>
+      <div class="num-content">
+        <strong>降低门槛：我来翻译给你听</strong>
+        <p>李一舟的内容，从来不讲深层技术原理。他讲的是"ChatGPT是什么意思"、"提示词怎么写"、"AI工具怎么用来提效"。这些东西网上都有，但散装的。他做的事，是打包、翻译、降维，让不懂技术的普通人听懂。这一步，是真正的价值所在。</p>
+      </div>
+    </div>
+
+    <div class="number-block">
+      <div class="num">③</div>
+      <div class="num-content">
+        <strong>199元的魔法定价</strong>
+        <p>这个价格太妙了。贵吗？不算贵。便宜吗？也不算便宜。它的心理定位是：一顿饭钱，买个安心。你买的不是课程内容，是"我不会被时代抛弃"的安全感。这就是消费心理学。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    大多数人骂他割韭菜。<br>
+    但我想问：<strong>你交了199块，真的一点没学到？</strong><br>
+    还是你学到了，但不愿意承认他"配"赚这个钱？
+  </div>
+
+  <div class="section">
+    <h2>他最厉害的地方在哪</h2>
+    <p>不是内容，不是学历，不是营销。</p>
+    <p class="punchline">是时机。</p>
+    <p>2022年11月，ChatGPT发布。</p>
+    <p>2022年12月，他开始大规模铺AI内容。</p>
+    <p>2023年1月，课程上线。</p>
+    <p>整个中文互联网，真正懂AI又能大众化表达的人，当时凤毛麟角。他是最快跑进赛道的那个人之一。</p>
+    <p>你知道"先发优势"有多值钱吗？</p>
+    <p>他不是最聪明的，但他是最快的。</p>
+    <p>先入场定义赛道，后来者都在追他。</p>
+    <p>这一步，价值不是3600万，是他后续所有流量的基础盘。</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h2>那他有问题吗</h2>
+    <p>有。</p>
+    <p>他的课，说白了深度有限。</p>
+    <p>他讲的AI知识，换一个认真的工程师，三天能写完。</p>
+    <p>他被质疑过：内容水、更新慢、客服差。</p>
+    <p>2024年初，他甚至陷入了"AI陪伴产品"的争议，舆论一度把他钉在耻辱柱上。</p>
+    <p class="punchline">但他还活着。</p>
+    <p>账号还在，粉丝还在，课还在卖。</p>
+    <p>为什么？</p>
+    <p>因为骂他的人骂完继续滑手机，而他的用户，确实有人靠他的内容迈出了接触AI的第一步。</p>
+    <p>你嘲笑他的浅，但你不知道对于一个从没接触过AI的中年人来说，他讲的"浅"，就是刚刚好的深。</p>
+  </div>
+
+  <div class="section">
+    <h2>我从他身上学到了什么</h2>
+
+    <div class="number-block">
+      <div class="num">1</div>
+      <div class="num-content">
+        <strong>趋势面前，速度大于深度</strong>
+        <p>不是要你做一个粗糙的人，是说你要先跑进赛道，再慢慢打磨。完美等待的代价，是错过窗口期。</p>
+      </div>
+    </div>
+
+    <div class="number-block">
+      <div class="num">2</div>
+      <div class="num-content">
+        <strong>你的用户是普通人，不是专家</strong>
+        <p>李一舟从不给同行讲课，他给焦虑的普通人讲课。这是定位的核心。别试图说服懂的人，去帮不懂的人。</p>
+      </div>
+    </div>
+
+    <div class="number-block">
+      <div class="num">3</div>
+      <div class="num-content">
+        <strong>焦虑是真实的需求，不是弱点</strong>
+        <p>很多人觉得"贩卖焦虑"是骂人的词。但你仔细想：焦虑的背后，是真实的不安全感，是对未来的不确定。解决这个不确定感，就是价值。李一舟做到了，哪怕只是心理上的。</p>
+      </div>
+    </div>
+
+    <div class="number-block">
+      <div class="num">4</div>
+      <div class="num-content">
+        <strong>清华学历是杠杆，不是护城河</strong>
+        <p>他没有靠学历躺着收钱，他靠学历降低了用户的信任门槛，然后用内容和速度真正站稳了。学历是起跳板，不是终点站。</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h2>最后说一句掏心话</h2>
+    <p>我以前很看不上这类人。</p>
+    <p>觉得卖知识付费的都在割。</p>
+    <p>觉得内容要有深度，要有门槛，要让真正懂的人认可。</p>
+    <p>后来我才明白——</p>
+    <p class="punchline">这叫精英滤镜。</p>
+    <p>真正高手不是让同行佩服，是让普通人受益，让市场买单。</p>
+    <p>李一舟，做到了。</p>
+    <p>你没做到，还要嘲笑他，凭什么？</p>
+  </div>
+
+  <div class="ending">
+    <p>学他，不是学他卖课。</p>
+    <p>是学他：找趋势、快入场、懂用户、定好价、反复做。</p>
+    <p>这套东西，适用于任何领域。</p>
+    <p class="final-line">脸？先搁一边。把事做成，才是正经事。</p>
+  </div>
+
+</div>
+</body>
+</html>
